@@ -9,7 +9,7 @@ import { Image } from 'astro:assets';
 import { img } from '../lib/img.js';
 import { PROJECTS, HOME_IDS } from '../data/projects.js';
 
-const list = HOME_IDS.map((id) => PROJECTS.find((p) => p.id === id));
+const list = HOME_IDS.map((id) => PROJECTS.find((p) => p.id === id)).filter(Boolean);
 const marquee = ['Brand identity', 'UI/UX', 'Web design', 'Comunicazione', 'Video editing', 'Motion design', 'Riprese e regia'];
 ---
 <Base

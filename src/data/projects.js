@@ -5,12 +5,13 @@
    gallery: {src, alt, cls?, pos?, video?} : se `video` è indicato
             (es. 'nikola-amici.webm' in public/video/) parte in loop muto,
             altrimenti si vede l'immagine.
+   hidden: true           : nasconde il progetto da tutto il sito (serve il permesso del cliente)
    links: [{label, href}] : collegamenti esterni al lavoro pubblicato
    stats: [{n, l}]        : numeri reali da mostrare (solo dati verificati)
    ===================================================================== */
-export const PROJECTS = [
+const ALL_PROJECTS = [
   {
-    id:'nikola-greku', name:'Nikola Greku', kind:'cliente', area:['video','social'],
+    id:'nikola-greku', hidden:true, name:'Nikola Greku', kind:'cliente', area:['video','social'],
     cat:'Video editing · Reel e YouTube', color:'#ffb38a', cover:'nikola-cover.jpg', coverPos:'60% 40%',
     services:['Montaggio reel','Montaggio YouTube','Sottotitoli e ritmo'],
     sector:'Creator · 239.000 follower',
@@ -149,8 +150,12 @@ export const PROJECTS = [
   }
 ];
 
+/* hidden:true nasconde il progetto da tutto il sito (home, elenco, pagina, sitemap, llms.txt).
+   Per rimetterlo online basta togliere hidden:true (e rimettere l'id in HOME_IDS). */
+export const PROJECTS = ALL_PROJECTS.filter((p) => !p.hidden);
+
 export const KIND_LABEL = {cliente:'Cliente', nostro:'Nostro brand', startup:'Startup', produzione:'Produzione', concept:'Concept'};
 export const AREAS = [['tutti','Tutti'],['video','Video'],['web','Web e app'],['brand','Brand'],['social','Social']];
 
 /* progetti in evidenza nella home (il primo e l'ultimo occupano tutta la riga) */
-export const HOME_IDS = ['nikola-greku','gamepeople','petrillo','cloudyo','vestio','feedeat'];
+export const HOME_IDS = ['gamepeople','petrillo','cloudyo','vestio','freshy','feedeat'];
